@@ -192,8 +192,8 @@ footer a{color:var(--m);text-decoration:none}
 
 <section id="rent"><div class="wrap">
  <h2>Аренда <span>онлайн</span></h2>
- <p class="lead">Выберите объект и свободные дни на календаре — красным уже занято. Бронь фиксируется сразу, подтверждаем звонком.</p>
- <div id="offwarn">Онлайн-бронирование сейчас недоступно. Позвоните нам — <b>8 928 719 80 00</b> — и подберём даты и маршрут под вас.</div>
+ <p class="lead">Выберите объект и свободные дни на календаре — красным уже занято, календарь общий для всех. После брони откроется WhatsApp с готовым сообщением — отправьте его, и мы подтвердим.</p>
+ <div id="offwarn">Занятые дни показаны из кэша устройства — для точности позвоните: <b>8 928 719 80 00</b>.</div>
  <div class="book">
   <div class="cal">
    <div class="pills" id="pills"></div>
@@ -241,34 +241,40 @@ const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
 const MONTHS=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 const TODAY=iso(new Date());
 let cur=new Date();cur.setDate(1);
-let busy={},sel=[],unit="whole-house",units={};
+const PHONE="79287198000";
+/* Временный облачный склад броней (общий для всех посетителей). Хранятся только даты и объект — имена/телефоны уходят только в WhatsApp владельцу. */
+const STORE="https://api.restful-api.dev/objects/ff808181a2289a8e01a2893ed8e24afa";
+const UNITS={"whole-house":{title:"Дом целиком (до 6 гостей)",price:13000},
+             "room":{title:"Комната в гостевом доме",price:6000}};
+let busy={},sel=[],unit="whole-house",cloudList=[];
+const sane=b=>b&&UNITS[b.u]&&/^\d{4}-\d{2}-\d{2}$/.test(b.start||"")&&/^\d{4}-\d{2}-\d{2}$/.test(b.end||"")&&b.start<b.end&&b.end>TODAY&&(parse(b.end)-parse(b.start))/864e5<=30;
+function expand(list,u){const m={};for(const b of list){if(!sane(b)||b.u!==u)continue;for(let d=parse(b.start);d<parse(b.end);d.setDate(d.getDate()+1))m[iso(d)]=1;}return m;}
+const lsget=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const lsset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
-function msg(t,ok){const m=$("#msg");m.textContent=t;m.className=ok?"ok":"err";}
-async function api(p,o){const r=await fetch(p,o);const j=await r.json().catch(()=>null);
- if(!r.ok){const e=new Error("api");e.status=r.status;e.body=j;throw e;}return j;}
+function msg(t,ok){const m=$("#msg");m.innerHTML=t;m.className=ok?"ok":"err";}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-async function loadUnits(){
- try{const j=await api("/api/units");
-  units=Object.fromEntries(j.map(u=>[u.id,u]));
- }catch(e){
-  $("#offwarn").style.display="block";
-  units={"whole-house":{id:"whole-house",title:"Дом целиком (до 6 гостей)",price:13000},
-         "room":{id:"room",title:"Комната в гостевом доме",price:6000}};
- }
+function buildPills(){
  const box=$("#pills");box.innerHTML="";
- for(const id of Object.keys(units)){
+ for(const id of Object.keys(UNITS)){
   const b=document.createElement("button");b.type="button";b.className="pill"+(id===unit?" on":"");
-  b.textContent=`${units[id].title} — ${units[id].price} ₽/сут`;
+  b.textContent=`${UNITS[id].title} — ${UNITS[id].price} ₽/сут`;
   b.onclick=()=>{unit=id;sel=[];box.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));b.classList.add("on");loadAvail();};
   box.appendChild(b);}
 }
+async function fetchCloud(){
+ const r=await fetch(STORE);if(!r.ok)throw new Error("cloud");
+ const j=await r.json();const list=(j.data&&j.data.bookings)||[];
+ cloudList=list;lsset("khoz_cloud",list);return list;
+}
 async function loadAvail(){
- busy={};sel=[];
- try{
-  const j=await api(`/api/availability?unit=${unit}&year=${cur.getFullYear()}&month=${cur.getMonth()+1}`);
-  for(const b of j.booked)for(let d=parse(b.start);d<parse(b.end);d.setDate(d.getDate()+1))busy[iso(d)]=1;
- }catch(e){$("#offwarn").style.display="block";}
- render();info();
+ busy={};sel=[];$("#offwarn").style.display="none";
+ let list=cloudList,offline=false;
+ try{list=await fetchCloud();}
+ catch(e){list=cloudList.concat(lsget("khoz_local")||[]);offline=true;}
+ if(offline){$("#offwarn").innerHTML="Занятые дни показаны из кэша устройства — для точности позвоните: <b>8 928 719 80 00</b>.";$("#offwarn").style.display="block";}
+ busy=expand(list,unit);render();info();
 }
 function render(){
  $("#mlabel").textContent=MONTHS[cur.getMonth()]+" "+cur.getFullYear();
@@ -301,7 +307,7 @@ function info(){
  if(!n){$("#range").textContent=sel.length?"Заезд "+sel[0]+" — выберите день выезда":"Выберите даты на календаре";$("#total").textContent="";return;}
  const w=n===1?"ночь":n<5?"ночи":"ночей";
  $("#range").textContent=`Заезд ${sel[0]} — выезд ${sel[1]} (${n} ${w})`;
- $("#total").textContent=units[unit]?`Итого: ${(n*units[unit].price).toLocaleString("ru-RU")} ₽`:"";
+$("#total").textContent=UNITS[unit]?`Итого: ${(n*UNITS[unit].price).toLocaleString("ru-RU")} ₽`:"";
 }
 $("#prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);loadAvail();};
 $("#next").onclick=()=>{cur.setMonth(cur.getMonth()+1);loadAvail();};
@@ -311,16 +317,30 @@ $("#bkform").onsubmit=async e=>{
  const name=$("#name").value.trim(),phone=$("#phone").value.trim();
  if(name.length<2)return msg("Укажите имя",false);
  if(phone.replace(/\D/g,"").length<6)return msg("Укажите телефон",false);
+ const b={u:unit,start:sel[0],end:sel[1],ts:Date.now()};
+ let list;
+ try{list=await fetchCloud();}catch(e){list=cloudList.concat(lsget("khoz_local")||[]);}
+ const taken=expand(list,unit);
+ for(let d=parse(b.start);d<parse(b.end);d.setDate(d.getDate()+1))
+  if(taken[iso(d)]){msg("Увы, эти дни только что заняли — календарь обновлён, выберите другие",false);loadAvail();return;}
+ const nice=s=>{const[x,y,z]=s.split("-");return x+"."+y+"."+z};
+ const n=nights(),w=n===1?"ночь":n<5?"ночи":"ночей";
+ const wa="https://wa.me/"+PHONE+"?text="+encodeURIComponent(
+  `Здравствуйте! Хочу забронировать: ${UNITS[unit].title}\nЗаезд ${nice(b.start)}, выезд ${nice(b.end)} (${n} ${w})\nИмя: ${name}\nМой телефон: ${phone}`);
+ let saved=true;
  try{
-  const j=await api("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({unit,name,phone,start:sel[0],end:sel[1]})});
-  msg(`Бронь ${j.code} принята! ${sel[0]} — ${sel[1]}. Позвоним подтвердить. Если срочно: 8 928 719 80 00`,true);
-  e.target.reset();loadAvail();
- }catch(err){
-  if(err.status===409){msg("Увы, часть этих дней уже занята — календарь обновлён, выберите другие",false);loadAvail();}
-  else msg("Ошибка связи с сервером. Позвоните: 8 928 719 80 00",false);
- }};
-loadUnits().then(loadAvail);
+  const r=await fetch(STORE,{method:"PUT",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({data:{v:1,bookings:list.concat([b])}})});
+  if(!r.ok)throw new Error("save");
+ }catch(err){saved=false;}
+ if(saved)msg(`Готово! Даты ${nice(b.start)} — ${nice(b.end)} заняты в общем календаре. Подтвердите бронь в WhatsApp: <a href="${wa}" target="_blank" style="color:#cfe6cc">написать в WhatsApp</a> · или позвоните: 8 928 719 80 00`,true);
+ else{const local=lsget("khoz_local")||[];local.push(b);lsset("khoz_local",local);
+  msg(`Даты приняты, но общий календарь не обновился — мы перезвоним вам. Подтвердите бронь в WhatsApp: <a href="${wa}" target="_blank" style="color:#cfe6cc">написать в WhatsApp</a> · или позвоните: 8 928 719 80 00`,true);}
+ loadAvail();
+ try{window.open(wa,"_blank");}catch(e){}
+ e.target.reset();
+};
+buildPills();loadAvail();
 </script>
 </body>
 </html>
