@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khozalars Travel — Уштулу, Черек-Балкарское ущелье | туры, аренда, цены</title>
+<meta name="description" content="Khozalars Travel: база в Уштулу (Черек-Балкарское ущелье, КБР). Голубые озёра и Верхняя Балкария по пути, Безенги, Джантуган, Джылы-Су, Эльбрус, Чегем. Аренда дома с выбором дней. Тел: 8 928 719 80 00.">
+<style>
+:root{--c:#eef2ff;--m:#a5b4fc;--acc:#6366f1;--acc2:#a855f7;--red:#ef4444}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--c);background:#0b0e1a;scroll-behavior:smooth}
+.bg{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(60vmax 60vmax at 15% 20%,rgba(99,102,241,.30),transparent 60%),
+ radial-gradient(50vmax 50vmax at 85% 15%,rgba(236,72,153,.22),transparent 60%),
+ radial-gradient(55vmax 55vmax at 70% 80%,rgba(14,165,233,.26),transparent 60%),
+ radial-gradient(45vmax 45vmax at 25% 85%,rgba(16,185,129,.18),transparent 60%),#0b0e1a}
+h1,h2,h3{line-height:1.2;font-weight:800}
+h2{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:1rem}
+h2 span{background:linear-gradient(90deg,var(--m),#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1150px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(11,14,26,.55);border-bottom:1px solid rgba(255,255,255,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem}
+.logo{font-weight:800;font-size:1.1rem;text-decoration:none;color:var(--c);white-space:nowrap}
+.logo b{color:var(--m)}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{color:#c7d2fe;text-decoration:none;font-size:.92rem}
+nav a:hover{color:#fff}
+main{overflow-x:hidden}
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;position:relative;
+ background:url(https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e404643fe9a.jpg) center 65%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,14,26,.55),rgba(11,14,26,.35) 45%,#0b0e1a)}
+.hero .wrap{position:relative;padding-block:5rem}
+.hero h1{font-size:clamp(2.1rem,6.5vw,3.8rem);margin-bottom:1rem}
+.hero p{font-size:clamp(1.02rem,2.4vw,1.25rem);color:#e0e7ff;max-width:36em;margin:0 auto 2rem}
+.btn{display:inline-block;padding:.9rem 2.2rem;border-radius:999px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;text-decoration:none;font-weight:700;border:none;font-size:1rem;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.tag{display:inline-block;padding:.35rem 1rem;border:1px solid rgba(165,180,252,.4);border-radius:999px;font-size:.85rem;color:var(--m);margin-bottom:1.2rem}
+section{padding:clamp(3rem,8vw,5.5rem) 0}
+.lead{color:#c7d2fe;max-width:46em}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.about img{width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:18px;border:1px solid rgba(255,255,255,.12)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-top:1.5rem}
+.facts div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:.8rem 1rem;font-size:.9rem}
+.facts b{display:block;font-size:1.3rem;color:var(--m)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;margin-top:2rem}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .in{padding:1.1rem 1.2rem 1.4rem;flex:1;display:flex;flex-direction:column;gap:.4rem}
+.card h3{font-size:1.08rem}
+.card p{font-size:.9rem;color:#c7d2fe;flex:1}
+.price{font-weight:800;font-size:1.1rem;color:#f0abfc}
+.price small{font-weight:400;color:#a5b4fc;font-size:.82rem}
+table{width:100%;border-collapse:collapse;margin-top:2rem;font-size:.95rem}
+th,td{text-align:left;padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.1)}
+th{color:var(--m);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+td:last-child{white-space:nowrap;font-weight:700;color:#f0abfc}
+.tbl{overflow-x:auto}
+.note{font-size:.85rem;color:#818cf8;margin-top:1rem}
+.book{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-top:2rem}
+.cal{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.2rem;user-select:none}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;gap:.5rem}
+.calhead b{font-size:1.05rem}
+.calhead button{background:none;border:1px solid rgba(255,255,255,.2);color:var(--c);border-radius:8px;width:34px;height:34px;font-size:1.05rem;cursor:pointer}
+.calhead button:disabled{opacity:.25;cursor:default}
+.dow{display:grid;grid-template-columns:repeat(7,1fr);font-size:.7rem;color:var(--m);text-align:center;margin-bottom:.35rem}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#days button{aspect-ratio:1;border:none;border-radius:8px;background:rgba(255,255,255,.08);color:var(--c);font:inherit;font-size:.85rem;cursor:pointer;padding:0}
+#days button:hover:not(:disabled){background:rgba(99,102,241,.4)}
+#days button:disabled{opacity:.3;cursor:not-allowed}
+#days .busy{background:rgba(239,68,68,.32)!important;color:#fecaca;text-decoration:line-through;opacity:.9!important}
+#days .insel{background:rgba(99,102,241,.65)!important}
+#days .edge{background:linear-gradient(90deg,var(--acc),var(--acc2))!important;font-weight:800}
+.legend{display:flex;gap:1.1rem;font-size:.76rem;color:#a5b4fc;margin-top:.9rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:.35rem;vertical-align:-1px}
+.legend .l1 i{background:rgba(255,255,255,.3)}
+.legend .l2 i{background:rgba(239,68,68,.5)}
+.legend .l3 i{background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.pills{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.pill{border:1px solid rgba(165,180,252,.4);background:rgba(255,255,255,.05);color:var(--c);border-radius:999px;padding:.55rem 1.2rem;font:inherit;font-size:.9rem;cursor:pointer}
+.pill.on{background:linear-gradient(90deg,var(--acc),var(--acc2));border-color:transparent;font-weight:700}
+.form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:1.4rem}
+.form label{display:block;font-size:.85rem;color:var(--m);margin:.9rem 0 .3rem}
+.form input{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(11,14,26,.5);color:var(--c);font:inherit}
+.form input:focus{outline:none;border-color:var(--acc)}
+#range{font-size:.95rem;margin-bottom:.2rem}
+#total{font-weight:800;font-size:1.2rem;color:#f0abfc;min-height:1.6em}
+#msg{margin-top:1rem;font-size:.92rem;border-radius:10px;padding:.7rem .9rem;display:none}
+#msg.ok{display:block;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#a7f3d0}
+#msg.err{display:block;background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.4);color:#fecaca}
+#offwarn{display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;color:#fecaca;margin-top:1.5rem}
+.phone{font-weight:800;font-size:clamp(1.2rem,3vw,1.6rem);color:#f0abfc;text-decoration:none}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:2.5rem 0;text-align:center;color:#94a3b8;font-size:.9rem}
+footer a{color:var(--m);text-decoration:none}
+.cta{text-align:center;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3);border-radius:24px}
+@media(max-width:820px){.about{grid-template-columns:1fr}.about img{max-height:300px}.book{grid-template-columns:1fr}.cal{max-width:440px}}
+@media(max-width:760px){nav{gap:.8rem}nav a{font-size:.82rem}}
+</style>
+<body>
+<div class="bg"></div>
+<header><div class="wrap">
+ <a class="logo" href="#">Khozalars <b>Travel</b></a>
+ <nav><a href="#about">Уштулу</a><a href="#places">Локации</a><a href="#prices">Цены</a><a href="#rent">Аренда</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+ <span class="tag">Уштулу · Черек-Балкарское ущелье · Кабардино-Балкария · 2 400 м</span>
+ <h1>Khozalars Travel</h1>
+ <p>Наша база — в Уштулу, за ней только Суганские альпийские луга и грузинская граница. Голубые озёра и Верхняя Балкария по пути, Безенги и Эльбрус рядом, аренда дома с выбором дней онлайн.</p>
+ <a class="btn" href="#rent">Забронировать</a>
+</div></div>
+
+<section id="about"><div class="wrap about">
+ <div>
+  <h2>Почему <span>Уштулу</span></h2>
+  <p class="lead">Уштулу — долина в верховьях Черек-Балкарского ущелья, около 2 400 м над морем. Дальше неё — только Суганские альпийские луга и граница с Грузией, до которой отсюда пять километров. Нарзанные источники, заросли можжевельника, стада горных яков и панорамы на все 360°.</p>
+  <p class="lead">Дорога сюда — уже экскурсия: из Нальчика по пути обычно заезжают на Голубые озёра и в Верхнюю Балкарию со средневековыми башнями и мавзолеями. От нашей базы удобно уезжать на радиалки: Безенгийская стена и «Язык тролля» в Булунгу, скалы Джантугана за Заканом, Джылы-Су и Эльбрус. Летом — треккинг и конные маршруты, зимой — снег и тишина.</p>
+  <div class="facts">
+   <div><b>2 400 м</b>высота долины над уровнем моря</div>
+   <div><b>5 км</b>до грузинской границы</div>
+   <div><b>⚠ пасп.</b>Уштулу — погранзона, берите паспорта</div>
+  </div>
+ </div>
+ <img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6b29d74883f1.jpg" alt="Село Уштулу среди скал Чегемского ущелья" loading="lazy">
+</div></section>
+
+<section id="places"><div class="wrap">
+ <h2>Куда съездить <span>с нами</span></h2>
+ <p class="lead">Все локации — от нашей базы в Уштулу. Возим на своём внедорожнике, рассказываем легенды, показываем точки без туристов.</p>
+ <div class="cards">
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b4a3b4bdcda4.jpg" alt="Чегемские водопады" loading="lazy"><div class="in"><h3>Чегемские водопады</h3><p>Водопады «Девичьи косы», средневековые мавзолеи Таш-Калые. 3–4 часа с гидом.</p><div class="price">1 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/252ddcb77e6c.jpg" alt="Плато Канжол" loading="lazy"><div class="in"><h3>Плато Канжол</h3><p>Обрывы с видом на всё Чегемское ущелье, Закан и Суган. Закат, от которого молчат даже блогеры.</p><div class="price">2 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2c3a519a15b2.jpg" alt="Джылы-Су" loading="lazy"><div class="in"><h3>Джылы-Су</h3><p>Поляна у подножия Эльбруса: водопад Султан, термальные источники, «Пирамиды». Целый день.</p><div class="price">3 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6b7ec1500f68.png" alt="Эльбрус" loading="lazy"><div class="in"><h3>Эльбрус</h3><p>Азау, канатки до 3 850 м, панорама высочайшей вершины Европы. По желанию — подъём выше.</p><div class="price">4 000 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dbbb0fcd9a42.jpg" alt="Верхняя Балкария" loading="lazy"><div class="in"><h3>Верхняя Балкария</h3><p>Балкарские башни и мавзолеи XIV века, утёс Беш-тау, ущелье Черека Балкарского.</p><div class="price">2 000 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/99bae2ad6d91.jpg" alt="Безенги и Булунгу" loading="lazy"><div class="in"><h3>Безенги и Булунгу — «Язык тролля»</h3><p>Безенгийская стена, ущелье Булунгу и скала «Язык тролля». Самые кинематографичные виды КБР.</p><div class="price">4 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1e20f3f082a6.jpg" alt="Джантуган" loading="lazy"><div class="in"><h3>Джантуган</h3><p>Отвесные стены «Кавказского Йосемити» над рекой Закан, сосновые леса и перевал по пути к Безенги.</p><div class="price">3 000 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/35da7706fce8.jpg" alt="Чегем Флай — парапланы" loading="lazy"><div class="in"><h3>Чегем Флай</h3><p>Тандемный полёт над ущельем со стартовой площадки Уштулу — 15–25 минут, видео с воздуха.</p><div class="price">6 000 ₽ <small>/ полёт</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f6b690b1f336.jpg" alt="Адыр-Суу" loading="lazy"><div class="in"><h3>Адыр-Суу</h3><p>Ущелье с пиком Эльбрус-Юсифхана, альплагерь и долина до ледников. Радиалка на полдня.</p><div class="price">2 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/158300f95f5c.jpg" alt="Озеро Гижгит" loading="lazy"><div class="in"><h3>Озеро Гижгит</h3><p>Бирюзовое озеро в Чегемском ущелье — по пути, идеальный стоп на фото и обед.</p><div class="price">1 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5405234fcd7e.jpg" alt="Альплагерь Уллу-Тау" loading="lazy"><div class="in"><h3>Альплагерь Уллу-Тау</h3><p>Ущелье Адыр-Су, вид на Уллу-Тау-Чана, прогулки к леднику и мост через Чегем.</p><div class="price">2 500 ₽ <small>/ чел</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/03e65c04740d.jpg" alt="Наш гостевой дом" loading="lazy"><div class="in"><h3>Наш дом в Уштулу</h3><p>База всех маршрутов: домашняя балкарская кухня, терраса с видом на скалы, парковка.</p><div class="price">от 2 500 ₽ <small>/ сутки</small></div></div></div>
+ </div>
+</div></section>
+
+<section id="prices"><div class="wrap">
+ <h2>Проживание и <span>цены</span></h2>
+ <div class="cards">
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/03e65c04740d.jpg" alt="Гостевой дом в горах" loading="lazy"><div class="in"><h3>Комната в гостевом доме</h3><p>Со всеми удобствами, завтрак включён, Wi-Fi, терраса с видом на скалы.</p><div class="price">2 500 ₽ <small>/ сутки с человека</small></div></div></div>
+  <div class="card"><img src="https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4216233dc33e.jpg" alt="Дом целиком" loading="lazy"><div class="in"><h3>Дом целиком</h3><p>До 6 гостей, своя кухня и гостиная, мангальная зона. Логово для компании.</p><div class="price">9 000 ₽ <small>/ сутки за дом</small></div></div></div>
+ </div>
+ <div class="tbl"><table>
+  <thead><tr><th>Услуга</th><th>Что входит</th><th>Цена</th></tr></thead>
+  <tbody>
+   <tr><td>Комната в гостевом доме</td><td>Завтрак, Wi-Fi, парковка</td><td>2 500 ₽/сут.</td></tr>
+   <tr><td>Дом целиком</td><td>До 6 человек, кухня, терраса</td><td>9 000 ₽/сут.</td></tr>
+   <tr><td>Чегемские водопады + мавзолеи</td><td>Гид, транспорт (3–4 ч)</td><td>1 500 ₽/чел.</td></tr>
+   <tr><td>Плато Канжол</td><td>Закат на краю ущелья, джип</td><td>2 500 ₽/чел.</td></tr>
+   <tr><td>Джылы-Су</td><td>Водопад Султан, термы, целый день</td><td>3 500 ₽/чел.</td></tr>
+   <tr><td>Эльбрус (Азау)</td><td>Канатки, сопровождение</td><td>4 000 ₽/чел.</td></tr>
+   <tr><td>Верхняя Балкария</td><td>Башни, мавзолеи, Черек Балкарский</td><td>2 000 ₽/чел.</td></tr>
+   <tr><td>Безенги и Булунгу («Язык тролля»)</td><td>Целый день, джип, гид</td><td>4 500 ₽/чел.</td></tr>
+   <tr><td>Джантуган</td><td>Стены Закана, радиалка</td><td>3 000 ₽/чел.</td></tr>
+   <tr><td>Адыр-Суу / Уллу-Тау</td><td>Альплагерь, ледники (полдня)</td><td>2 500 ₽/чел.</td></tr>
+   <tr><td>Полёт на параплане (Чегем Флай)</td><td>Тандем 15–25 мин, видео</td><td>6 000 ₽</td></tr>
+   <tr><td>Трансфер Минводы — Уштулу</td><td>Аэропорт/вокзал, до 4 человек</td><td>7 000 ₽/авто</td></tr>
+  </tbody>
+ </table></div>
+ <p class="note">* Цены ориентировочные и зависят от сезона и размера группы. Детям до 7 лет — скидка 50%.</p>
+</div></section>
+
+<section id="rent"><div class="wrap">
+ <h2>Аренда <span>онлайн</span></h2>
+ <p class="lead">Выберите объект и свободные дни на календаре — красным уже занято. Бронь фиксируется сразу, подтверждаем звонком.</p>
+ <div id="offwarn">Онлайн-бронирование сейчас недоступно. Позвоните нам — <b>8 928 719 80 00</b> — и подберём даты и маршрут под вас.</div>
+ <div class="book">
+  <div class="cal">
+   <div class="pills" id="pills"></div>
+   <div class="calhead">
+    <button id="prev" aria-label="Предыдущий месяц">‹</button>
+    <b id="mlabel"></b>
+    <button id="next" aria-label="Следующий месяц">›</button>
+   </div>
+   <div class="dow"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
+   <div id="days"></div>
+   <div class="legend"><span class="l1"><i></i>свободно</span><span class="l2"><i></i>занято</span><span class="l3"><i></i>выбрано</span></div>
+  </div>
+  <form class="form" id="bkform">
+   <div id="range">Выберите даты на календаре</div>
+   <div id="total"></div>
+   <label for="name">Ваше имя</label>
+   <input id="name" name="name" required minlength="2" autocomplete="name" placeholder="Имя">
+   <label for="phone">Телефон</label>
+   <input id="phone" name="phone" required minlength="6" autocomplete="tel" placeholder="+7 ...">
+   <p style="margin-top:1.3rem"><button class="btn" type="submit">Забронировать</button></p>
+   <div id="msg"></div>
+  </form>
+ </div>
+</div></section>
+
+<section><div class="wrap cta">
+ <h2>Остались <span>вопросы?</span></h2>
+ <p class="lead" style="margin-inline:auto">Подберём даты, жильё и маршрут под вас. Отвечаем быстро.</p>
+ <p style="margin-top:1.2rem"><a class="phone" href="tel:+79287198000">8 928 719 80 00</a></p>
+ <p style="margin-top:.6rem"><a class="btn" href="https://wa.me/79287198000">Написать в WhatsApp</a></p>
+</div></section>
+
+<section id="contacts" style="padding-top:0"><div class="wrap">
+ <h2>Контакты</h2>
+ <p class="lead">Кабардино-Балкарская Республика, Чегемский район, село Уштулу.<br>Телефон / WhatsApp / Telegram: <a href="tel:+79287198000" style="color:var(--m)">8 928 719 80 00</a>. Встретим, накормим и распланируем каждый день.</p>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Khozalars Travel · Уштулу, Черек-Балкарское ущелье · <a href="#about">Наверх</a></div></footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const MONTHS=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+const TODAY=iso(new Date());
+let cur=new Date();cur.setDate(1);
+let busy={},sel=[],unit="whole-house",units={};
+
+function msg(t,ok){const m=$("#msg");m.textContent=t;m.className=ok?"ok":"err";}
+async function api(p,o){const r=await fetch(p,o);const j=await r.json().catch(()=>null);
+ if(!r.ok){const e=new Error("api");e.status=r.status;e.body=j;throw e;}return j;}
+
+async function loadUnits(){
+ try{const j=await api("/api/units");
+  units=Object.fromEntries(j.map(u=>[u.id,u]));
+  const box=$("#pills");box.innerHTML="";
+  for(const id of Object.keys(units)){
+   const b=document.createElement("button");b.type="button";b.className="pill"+(id===unit?" on":"");
+   b.textContent=`${units[id].title} — ${units[id].price} ₽/сут`;
+   b.onclick=()=>{unit=id;sel=[];box.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));b.classList.add("on");loadAvail();};
+   box.appendChild(b);}
+ }catch(e){$("#offwarn").style.display="block";}
+}
+async function loadAvail(){
+ busy={};sel=[];
+ try{
+  const j=await api(`/api/availability?unit=${unit}&year=${cur.getFullYear()}&month=${cur.getMonth()+1}`);
+  for(const b of j.booked)for(let d=parse(b.start);d<parse(b.end);d.setDate(d.getDate()+1))busy[iso(d)]=1;
+ }catch(e){$("#offwarn").style.display="block";}
+ render();info();
+}
+function render(){
+ $("#mlabel").textContent=MONTHS[cur.getMonth()]+" "+cur.getFullYear();
+ const dim=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+ const offset=(new Date(cur.getFullYear(),cur.getMonth(),1).getDay()+6)%7;
+ const box=$("#days");box.innerHTML="";
+ for(let i=0;i<offset;i++)box.appendChild(document.createElement("span"));
+ for(let d=1;d<=dim;d++){
+  const ds=`${cur.getFullYear()}-${pad(cur.getMonth()+1)}-${pad(d)}`;
+  const b=document.createElement("button");b.type="button";b.textContent=d;
+  if(ds<TODAY||busy[ds]){b.disabled=true;if(busy[ds])b.classList.add("busy");}
+  else if(sel.includes(ds))b.classList.add("edge");
+  else if(sel.length===2&&ds>sel[0]&&ds<sel[1])b.classList.add("insel");
+  b.onclick=()=>pick(ds);
+  box.appendChild(b);}
+ const first=new Date();first.setDate(1);
+ $("#prev").disabled=cur<=first;
+}
+function pick(ds){
+ if(sel.length===2||!sel[0]||ds<=sel[0])sel=[ds];
+ else{
+  for(let d=parse(sel[0]);d<parse(ds);d.setDate(d.getDate()+1))
+   if(busy[iso(d)]){msg("В выбранном диапазоне есть занятые дни — выберите другой",false);return;}
+  sel=[sel[0],ds];}
+ render();info();
+}
+function nights(){return sel.length===2?Math.round((parse(sel[1])-parse(sel[0]))/864e5):0}
+function info(){
+ const n=nights();
+ if(!n){$("#range").textContent=sel.length?"Заезд "+sel[0]+" — выберите день выезда":"Выберите даты на календаре";$("#total").textContent="";return;}
+ const w=n===1?"ночь":n<5?"ночи":"ночей";
+ $("#range").textContent=`Заезд ${sel[0]} — выезд ${sel[1]} (${n} ${w})`;
+ $("#total").textContent=units[unit]?`Итого: ${(n*units[unit].price).toLocaleString("ru-RU")} ₽`:"";
+}
+$("#prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);loadAvail();};
+$("#next").onclick=()=>{cur.setMonth(cur.getMonth()+1);loadAvail();};
+$("#bkform").onsubmit=async e=>{
+ e.preventDefault();
+ if(nights()===0){msg("Сначала выберите даты заезда и выезда на календаре",false);return;}
+ const name=$("#name").value.trim(),phone=$("#phone").value.trim();
+ if(name.length<2)return msg("Укажите имя",false);
+ if(phone.replace(/\D/g,"").length<6)return msg("Укажите телефон",false);
+ try{
+  const j=await api("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({unit,name,phone,start:sel[0],end:sel[1]})});
+  msg(`Бронь ${j.code} принята! ${sel[0]} — ${sel[1]}. Позвоним подтвердить. Если срочно: 8 928 719 80 00`,true);
+  e.target.reset();loadAvail();
+ }catch(err){
+  if(err.status===409){msg("Увы, часть этих дней уже занята — календарь обновлён, выберите другие",false);loadAvail();}
+  else msg("Ошибка связи с сервером. Позвоните: 8 928 719 80 00",false);
+ }};
+loadUnits().then(loadAvail);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+.zcode-site/
+data/
+*.db
+__pycache__/
