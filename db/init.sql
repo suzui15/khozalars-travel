@@ -19,6 +19,6 @@ CREATE INDEX IF NOT EXISTS idx_bookings_unit_dates
     ON bookings (unit_id, start_date, end_date);
 
 INSERT INTO units (id, title, price_per_day) VALUES
-    ('whole-house', 'Дом целиком (до 6 гостей)', 9000),
-    ('room',        'Комната в гостевом доме',   2500)
+    ('whole-house', 'Дом целиком (до 6 гостей)', 13000),
+    ('room',        'Комната в гостевом доме',   6000)
 ON CONFLICT (id) DO NOTHING;

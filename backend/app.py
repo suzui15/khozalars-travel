@@ -44,8 +44,8 @@ DDL = (
 )
 
 UNITS = [
-    ("whole-house", "Дом целиком (до 6 гостей)", 9000),
-    ("room", "Комната в гостевом доме", 2500),
+    ("whole-house", "Дом целиком (до 6 гостей)", 13000),
+    ("room", "Комната в гостевом доме", 6000),
 ]
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -64,7 +64,8 @@ def init_db():
         for uid, title, price in UNITS:
             cur.execute(adapt(
                 "INSERT INTO units (id, title, price_per_day) VALUES (%s, %s, %s)"
-                " ON CONFLICT (id) DO NOTHING"), (uid, title, price))
+                " ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title,"
+                " price_per_day = EXCLUDED.price_per_day"), (uid, title, price))
         cur.execute("SELECT COUNT(*) FROM bookings")
         if cur.fetchone()[0] == 0 and os.environ.get("SEED_DEMO", "1") != "0":
             today = dt.date.today()
